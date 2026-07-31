@@ -26,11 +26,6 @@ export const metadata: Metadata = {
     siteName: "Johnathan Jia",
     locale: "en_US",
   },
-  twitter: {
-    card: "summary",
-    title: siteConfig.title,
-    description: siteConfig.description,
-  },
 };
 
 export const viewport: Viewport = {

@@ -27,10 +27,5 @@ export function createPageMetadata({
       siteName: "Johnathan Jia",
       locale: "en_US",
     },
-    twitter: {
-      card: "summary",
-      title: socialTitle,
-      description,
-    },
   };
 }

@@ -12,6 +12,9 @@ export function SiteFooter() {
           <a href={siteConfig.github} target="_blank" rel="noreferrer">
             GitHub <span aria-hidden="true">↗</span>
           </a>
+          <a href={siteConfig.scholar} target="_blank" rel="noreferrer">
+            Google Scholar <span aria-hidden="true">↗</span>
+          </a>
           <a href={`mailto:${siteConfig.email}`}>Email</a>
           <a href={siteConfig.resume}>Resume</a>
         </nav>
