@@ -4,6 +4,7 @@ import { PublicationList } from "@/components/ui/PublicationList";
 import { publications } from "@/data/publications";
 import { getProject } from "@/data/projects";
 import { createPageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site";
 
 export const metadata = createPageMetadata({
   title: "Research",
@@ -94,6 +95,9 @@ export default function ResearchPage() {
         </div>
         <PublicationList publications={publications} />
         <p className="publication-note">* Co-first authorship where indicated.</p>
+        <ArrowLink href={siteConfig.scholar} external>
+          Find my work on Google Scholar
+        </ArrowLink>
       </section>
     </main>
   );

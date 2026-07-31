@@ -749,6 +749,13 @@ a {
   font-size: clamp(3.3rem, 8vw, 7rem);
 }
 
+.page-hero__about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 0.65fr);
+  align-items: end;
+  gap: clamp(3rem, 7vw, 6rem);
+}
+
 .page-hero__about-copy {
   display: grid;
   max-width: 52rem;
@@ -760,6 +767,23 @@ a {
 .page-hero__about-copy p {
   margin: 0;
   color: var(--muted);
+}
+
+.page-hero__portrait {
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 0 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  aspect-ratio: 3 / 4;
+  background: var(--paper-deep);
+}
+
+.page-hero__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .career-arc {
@@ -1244,6 +1268,15 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .page-hero__about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .page-hero__portrait {
+    width: min(70vw, 22rem);
+    margin: 0;
+  }
+
   .research-feature__grid > div:first-child,
   .section-heading > .eyebrow,
   .home-about > .eyebrow {
@@ -1431,6 +1464,10 @@ a {
 
   .page-hero__about-copy {
     grid-template-columns: 1fr;
+  }
+
+  .page-hero__portrait {
+    width: min(100%, 21rem);
   }
 
   .career-arc ol {

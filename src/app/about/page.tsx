@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { experience } from "@/data/experience";
 import { skillGroups } from "@/data/skills";
@@ -24,21 +26,35 @@ export default function AboutPage() {
   return (
     <main id="main-content">
       <header className="page-hero page-hero--about content-shell">
-        <p className="eyebrow">About</p>
-        <h1>Across scientific problems and machine-learning systems.</h1>
-        <div className="page-hero__about-copy">
-          <p>
-            I am an AI engineer and computational scientist based in Houston. I have
-            spent my career close to both the data-generating problem and the model:
-            first in biology and genomics, then across model development, evaluation,
-            scientific software, and production AI systems.
-          </p>
-          <p>
-            I am most interested in work that requires understanding the problem, the
-            data, the model, the evaluation, and the system around it. Biomedical
-            science is an area of genuine depth for me, not a boundary on the kinds of
-            engineering and research problems I take on.
-          </p>
+        <div className="page-hero__about-layout">
+          <div>
+            <p className="eyebrow">About</p>
+            <h1>Across scientific problems and machine-learning systems.</h1>
+            <div className="page-hero__about-copy">
+              <p>
+                I am an AI engineer and computational scientist based in Houston. I have
+                spent my career close to both the data-generating problem and the model:
+                first in biology and genomics, then across model development, evaluation,
+                scientific software, and production AI systems.
+              </p>
+              <p>
+                I am most interested in work that requires understanding the problem, the
+                data, the model, the evaluation, and the system around it. Biomedical
+                science is an area of genuine depth for me, not a boundary on the kinds of
+                engineering and research problems I take on.
+              </p>
+            </div>
+          </div>
+          <figure className="page-hero__portrait">
+            <Image
+              src="/images/johnathan-jia-headshot.webp"
+              alt="Portrait of Johnathan Jia"
+              width={1200}
+              height={1600}
+              sizes="(max-width: 800px) 70vw, 24vw"
+              priority
+            />
+          </figure>
         </div>
       </header>
 
