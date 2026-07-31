@@ -1,0 +1,32 @@
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next/
+/out/
+
+# Production output and coverage
+/build/
+/coverage/
+
+# Local Vercel configuration
+/.vercel
+
+# Environment files (commit explicit examples only)
+.env*
+!.env.example
+
+# TypeScript and package-manager artifacts
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Operating-system and editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
