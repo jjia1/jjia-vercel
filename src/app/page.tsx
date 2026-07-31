@@ -53,6 +53,7 @@ export default function Home() {
 
       <section className="page-section content-shell" aria-labelledby="selected-work-title">
         <SectionHeading
+          id="selected-work-title"
           eyebrow="Selected work"
           title="Models and systems built around difficult data."
           description={
@@ -62,7 +63,7 @@ export default function Home() {
             </p>
           }
         />
-        <div className="project-list" id="selected-work-title">
+        <div className="project-list">
           {featuredProjects.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} />
           ))}

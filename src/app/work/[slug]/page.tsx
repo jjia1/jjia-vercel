@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { CaseStudy } from "@/components/layout/CaseStudy";
 import { getProject, workProjects } from "@/data/projects";
+import { createPageMetadata } from "@/lib/metadata";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -17,11 +18,11 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = getProject(slug);
   if (!project || project.slug === "doomed-reasoning") return {};
 
-  return {
+  return createPageMetadata({
     title: project.title,
     description: project.shortDescription,
-    alternates: { canonical: `/work/${project.slug}` },
-  };
+    path: `/work/${project.slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

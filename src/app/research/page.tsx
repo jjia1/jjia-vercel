@@ -1,17 +1,16 @@
-import type { Metadata } from "next";
-
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ProjectMetrics } from "@/components/ui/ProjectMetrics";
 import { PublicationList } from "@/components/ui/PublicationList";
 import { publications } from "@/data/publications";
 import { getProject } from "@/data/projects";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Research",
   description:
     "Independent ML research, research interests, and selected publications by Johnathan Jia.",
-  alternates: { canonical: "/research" },
-};
+  path: "/research",
+});
 
 const interests = [
   ["Reasoning & post-training", "RLVR, rollout efficiency, reward signals, and the internal dynamics of model reasoning."],

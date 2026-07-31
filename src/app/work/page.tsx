@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
-
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { workProjects } from "@/data/projects";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Work",
   description:
     "Selected machine-learning engineering, model development, scientific computing, retrieval, and computer-vision work by Johnathan Jia.",
-  alternates: { canonical: "/work" },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (

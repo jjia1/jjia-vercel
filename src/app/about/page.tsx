@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
-
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { experience } from "@/data/experience";
 import { skillGroups } from "@/data/skills";
+import { createPageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "About",
   description:
     "About Johnathan Jia, an AI engineer, ML researcher, and computational scientist based in Houston, Texas.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const arc = [
   "Biology & chemistry",
