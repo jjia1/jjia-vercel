@@ -1,47 +1,51 @@
-export interface ProjectHighlight {
+export interface ProjectMetric {
   value: string;
   label: string;
+  detail?: string;
+}
+
+export interface CaseStudySection {
+  title: string;
+  paragraphs: string[];
 }
 
 export interface Project {
   slug: string;
   title: string;
+  eyebrow: string;
   shortDescription: string;
-  description?: string;
-  year?: string;
+  thesis: string;
+  year: string;
   status?: string;
   categories: string[];
   technologies: string[];
-  highlights?: ProjectHighlight[];
+  metrics?: ProjectMetric[];
+  sections: CaseStudySection[];
+  featured: boolean;
+  detailPage: boolean;
   github?: string;
   externalUrl?: string;
   publicationUrl?: string;
-  featured: boolean;
 }
 
 export interface Publication {
   title: string;
-  authors: string[];
-  venue?: string;
+  authors: string;
+  venue: string;
   year?: string;
-  abstract?: string;
+  note?: string;
   url?: string;
-  doi?: string;
-  featured: boolean;
 }
 
 export interface Experience {
   organization: string;
   role: string;
-  startDate: string;
-  endDate?: string;
-  location?: string;
-  summary?: string;
-  highlights?: string[];
-  technologies?: string[];
+  period: string;
+  summary: string;
 }
 
 export interface SkillGroup {
   category: string;
+  description: string;
   skills: string[];
 }
