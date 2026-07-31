@@ -1,73 +1,58 @@
-# jjia-vercel
+# Johnathan Jia — Portfolio
 
-Minimal, production-ready foundation for Johnathan Jia's professional portfolio. The site will support project case studies, research, publications, career content, and a downloadable resume as those features are developed.
+Professional portfolio for Johnathan Jia, an AI engineer, ML researcher, and computational scientist. The site presents selected model-development, research-engineering, scientific-computing, and production AI work.
 
-## Tech stack
+## Stack
 
 - Next.js App Router
 - React and TypeScript
 - Tailwind CSS
-- ESLint with the Next.js Core Web Vitals and TypeScript rules
-- npm for dependency management
-- Vercel-compatible defaults
+- Static, server-rendered portfolio routes
+- Vercel deployment
 
 ## Local development
 
-Prerequisites: a currently supported Node.js LTS release and npm.
+Use Node.js 24.x (also specified in `.nvmrc` and `package.json`) and npm.
 
 ```bash
+nvm use
 npm install
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Validation and production commands
+## Validation
 
 ```bash
 npm run lint
 npm run typecheck
 npm run build
-npm start
 ```
 
-`npm run build` creates the production Next.js build, and `npm start` serves that build locally.
+## Content and routes
 
-## Repository structure
+Public portfolio content is stored as typed data under `src/data/`. Shared content types live in `src/types/portfolio.ts`; presentation components do not import from `context/`.
 
 ```text
-context/                 Private-to-repository career source material
-public/
-  images/                Future project and site images
-  resume/                Public downloadable resume
-src/
-  app/                   App Router layout, pages, and global styles
-  components/            Future layout, UI, and section components
-  data/                  Typed portfolio content collections
-  lib/                   Future shared utilities
-  types/                 Shared TypeScript domain types
+src/app/                  App Router pages, metadata, sitemap, and robots
+src/components/layout/    Site chrome and case-study layout
+src/components/ui/        Reusable project, metric, link, and publication UI
+src/data/                 Typed projects, publications, experience, and skills
+src/lib/                  Site-wide configuration
+src/types/                Shared portfolio types
+public/resume/            Public resume PDF
+context/                  Private development source material (never imported at runtime)
 ```
 
-Portfolio content belongs in the typed modules under `src/data/`, separate from presentation components. Shared content types live in `src/types/portfolio.ts`.
+Primary routes are `/`, `/work`, `/research`, and `/about`. Major work and research entries have statically generated detail pages.
 
-## Career context
+## Resume and canonical URL
 
-`context/career-context.md` is version-controlled source material for AI-assisted development. Use it as factual background, but do not render it directly, assume every detail is public, copy it blindly into pages, or invent details beyond it. Ambiguous facts should be described conservatively.
-
-## Resume
-
-Place the public one-page PDF at:
+The public resume is served from:
 
 ```text
-public/resume/Johnathan_Jia_Resume.pdf
+/resume/Johnathan_Jia_Resume.pdf
 ```
 
-No resume is included in the initial setup.
-
-## Vercel deployment
-
-Import the GitHub repository into Vercel and keep the detected Next.js framework settings. Vercel will install dependencies from `package-lock.json` and run `npm run build`.
-
-The production metadata base defaults to `https://jjia.vercel.app`. To use a custom domain later, set `NEXT_PUBLIC_SITE_URL` in the Vercel project environment to the full canonical origin, such as `https://example.com`, and redeploy.
-
-Never commit credentials, API keys, secrets, or `.env` files. Local Vercel state and environment files are ignored by Git.
+The canonical origin defaults to `https://jjia.vercel.app`. To use a custom domain later, set `NEXT_PUBLIC_SITE_URL` to the full origin in Vercel and redeploy.
